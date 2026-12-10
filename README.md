@@ -1,33 +1,109 @@
-স্মার্ট কৃষক সেবা (Smart Krishok Seba)
 
-অ্যাপের পরিচিতি
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্মার্ট কৃষক সেবা</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 15px;
+  background: #f0f8f0;
+}
+header {
+  background: green;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+}
+.container {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.crop {
+  background: #e8f5e9;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
 
-স্মার্ট কৃষক সেবা একটি আধুনিক কৃষি-ভিত্তিক অনলাইন প্ল্যাটফর্ম। এই অ্যাপের মাধ্যমে কৃষকরা সরাসরি তাদের উৎপাদিত ফসলের ছবি, নাম, পরিমাণ এবং দাম আপলোড করতে পারবেন। অন্যদিকে ব্যবসায়ীরা সহজেই ফসল দেখতে এবং কৃষকের সঙ্গে যোগাযোগ করতে পারবেন।
+<header>
+<h2>স্মার্ট কৃষক সেবা</h2>
+<p>কৃষক ও ব্যবসায়ীদের ডিজিটাল বাজার</p>
+</header>
 
-প্রধান ফিচারসমূহ
+<div class="container">
+<h3>ফসল আপলোড করুন</h3>
 
-1. কৃষকের অ্যাকাউন্ট তৈরি ও লগইন।
-2. ফসলের ছবি আপলোড।
-3. ফসলের নাম ও পরিমাণ প্রদান।
-4. ফসলের বিক্রয়মূল্য নির্ধারণ।
-5. বাংলাদেশের যেকোনো জেলা থেকে ফসল আপলোড।
-6. ব্যবসায়ীদের ফসল দেখার সুবিধা।
-7. কৃষকের মোবাইল নম্বরে সরাসরি যোগাযোগ।
-8. ফসলের তালিকা দেখা।
+<input type="text" id="name" placeholder="ফসলের নাম">
+<input type="number" id="price" placeholder="ফসলের দাম">
+<input type="number" id="quantity" placeholder="পরিমাণ">
+<input type="text" id="district" placeholder="জেলার নাম">
+<input type="text" id="upazila" placeholder="উপজেলার নাম">
+<input type="file" id="photo" accept="image/*">
 
-অ্যাপের উদ্দেশ্য
+<button onclick="uploadCrop()">ফসল আপলোড করুন</button>
+</div>
 
-কৃষক ও ব্যবসায়ীদের মধ্যে সরাসরি যোগাযোগ তৈরি করা এবং কৃষকদের উৎপাদিত ফসল সহজে বিক্রির সুযোগ করে দেওয়া।
+<div class="container">
+<h3>প্রকাশিত ফসলসমূহ</h3>
+<div id="cropList"></div>
+</div>
 
-প্রজেক্টের নাম
+<script>
+function uploadCrop() {
+  let name = document.getElementById("name").value;
+  let price = document.getElementById("price").value;
+  let quantity = document.getElementById("quantity").value;
+  let district = document.getElementById("district").value;
+  let upazila = document.getElementById("upazila").value;
 
-Smart Krishok Seba
+  if (!name || !price || !quantity || !district || !upazila) {
+    alert("সব তথ্য পূরণ করুন");
+    return;
+  }
 
-Platform
+  let crop = document.createElement("div");
+  crop.className = "crop";
+  crop.innerHTML =
+    "<h3>" + name + "</h3>" +
+    "<p>দাম: " + price + " টাকা</p>" +
+    "<p>পরিমাণ: " + quantity + "</p>" +
+    "<p>জেলা: " + district + "</p>" +
+    "<p>উপজেলা: " + upazila + "</p>";
 
-Android
+  document.getElementById("cropList").prepend(crop);
 
-Developer
+  alert("ফসল আপলোড হয়েছে");
 
-Smart Krishok Seba Team# Smart-Krishok-Sheba-
-Smart Farmer Service App
+  document.getElementById("name").value = "";
+  document.getElementById("price").value = "";
+  document.getElementById("quantity").value = "";
+  document.getElementById("district").value = "";
+  document.getElementById("upazila").value = "";
+}
+</script>
+
+</body>
+</html>
+
