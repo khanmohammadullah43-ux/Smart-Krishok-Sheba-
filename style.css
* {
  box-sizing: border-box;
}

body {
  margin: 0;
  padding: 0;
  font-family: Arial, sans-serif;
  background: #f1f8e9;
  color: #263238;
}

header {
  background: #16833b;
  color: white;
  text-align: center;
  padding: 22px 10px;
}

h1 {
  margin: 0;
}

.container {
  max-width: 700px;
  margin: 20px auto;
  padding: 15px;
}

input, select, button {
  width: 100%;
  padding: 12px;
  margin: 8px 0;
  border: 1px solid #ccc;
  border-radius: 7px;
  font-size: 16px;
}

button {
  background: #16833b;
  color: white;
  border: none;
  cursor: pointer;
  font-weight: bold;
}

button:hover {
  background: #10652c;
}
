@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্মার্ট কৃষক সেবা</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f8f0;
+  margin: 0;
+  padding: 15px;
+}
+header {
+  background: #16833b;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+}
+.container {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #16833b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.product {
+  background: #e8f5e9;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+.product img {
+  max-width: 100%;
+  height: auto;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🌾 স্মার্ট কৃষক সেবা</h2>
+<p>কৃষক ও ব্যবসায়ীদের ডিজিটাল বাজার</p>
+</header>
+
+<div class="container">
+<h3>ফসল বিক্রির জন্য আপলোড করুন</h3>
+
+<form id="cropForm">
+<input type="text" id="farmer" placeholder="কৃষকের নাম" required>
+<input type="text" id="crop" placeholder="ফসলের নাম" required>
+<input type="number" id="price" placeholder="প্রতি কেজির দাম (টাকা)" required>
+<input type="text" id="location" placeholder="জেলা ও ঠিকানা" required>
+<input type="tel" id="phone" placeholder="মোবাইল নম্বর" required>
+<input type="file" id="photo" accept="image/*" required>
+<button type="submit">ফসল আপলোড করুন</button>
+</form>
+</div>
+
+<div class="container">
+<h3>উপলব্ধ ফসলসমূহ</h3>
+<div id="products"></div>
+</div>
+
+<script>
+const form = document.getElementById("cropForm");
+const products = document.getElementById("products");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const farmer = document.getElementById("farmer").value;
+  const crop = document.getElementById("crop").value;
+  const price = document.getElementById("price").value;
+  const location = document.getElementById("location").value;
+  const phone = document.getElementById("phone").value;
+  const photo = document.getElementById("photo").files[0];
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    const img = document.createElement("img");
+    img.src = reader.result;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "কৃষক: " + farmer +
+      " | ফসল: " + crop +
+      " | দাম: " + price + " টাকা/কেজি" +
+      " | ঠিকানা: " + location +
+      " | মোবাইল: " + phone;
+
+    item.appendChild(img);
+    item.appendChild(details);
+    products.prepend(item);
+  };
+
+  reader.readAsDataURL(photo);
+  form.reset();
+});
+</script>
+
+</body>
+</html>
