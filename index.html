@@ -18,4 +18,26 @@
 - Firebase ডাটাবেজ
 
 ## লক্ষ্য
-কৃষক ও ব্যবসায়ীদের মধ্যে সরাসরি যোগাযোগ তৈরি করা।
+কৃষক ও ব্যবসায়ীদের মধ্যে সরাসরি যোগাযোগ তৈরি করা।  <section class="farmer-section">
+  <h2>🌾 স্মার্ট কৃষক সেবা</h2>
+  <p>আপনার উৎপাদিত ফসলের তথ্য ও ছবি আপলোড করুন।</p>
+
+  <form id="cropForm">
+    <input type="text" id="farmerName"
+      placeholder="কৃষকের নাম" required>
+
+    <input type="text" id="cropName"
+      placeholder="ফসলের নাম" required>
+
+    <input type="number" id="cropPrice"
+      placeholder="প্রতি কেজির দাম (টাকা)" required>
+
+    <input type="text" id="district"
+      placeholder="জেলার নাম" required>
+
+    <input type="file" id="cropImage"
+      accept="image/*" required>
+
+    <button type="submit">ফসল আপলোড করুন</button>
+  </form>
+</section>
