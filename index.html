@@ -1,43 +1,57 @@
 
-# স্মার্ট কৃষক সেবা
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্মার্ট কৃষক সেবা</title>
+<style>
+body{font-family:Arial;margin:0;padding:15px;background:#f0f8f0}
+header{background:green;color:white;text-align:center;padding:20px;border-radius:10px}
+.box{background:white;padding:15px;margin-top:15px;border-radius:10px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:green;color:white;border:none;border-radius:5px;font-size:16px}
+.crop{background:#e8f5e9;padding:10px;margin:10px 0;border-radius:8px}
+.crop img{width:100%;border-radius:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>🌾 স্মার্ট কৃষক সেবা</h1><p>কৃষক ও ব্যবসায়ীদের ডিজিটাল বাজার</p></header>
 
-স্মার্ট কৃষক সেবা একটি কৃষিভিত্তিক অনলাইন প্ল্যাটফর্ম।
+<div class="box">
+<h2>ফসল আপলোড করুন</h2>
+<input type="text" id="farmerName" placeholder="কৃষকের নাম">
+<input type="text" id="cropName" placeholder="ফসলের নাম">
+<input type="number" id="cropPrice" placeholder="প্রতি কেজির দাম (টাকা)">
+<input type="text" id="district" placeholder="জেলার নাম">
+<input type="file" id="cropImage" accept="image/*">
+<button onclick="uploadCrop()">ফসল আপলোড করুন</button>
+</div>
 
-## অ্যাপের উদ্দেশ্য
-কৃষকরা সরাসরি তাদের উৎপাদিত ফসলের ছবি, দাম ও বিবরণ আপলোড করতে পারবেন।
+<div class="box">
+<h2>প্রকাশিত ফসলসমূহ</h2>
+<div id="cropList"></div>
+</div>
 
-ব্যবসায়ীরা যেকোনো জেলা থেকে ফসল দেখতে এবং কৃষকের সঙ্গে যোগাযোগ করতে পারবেন।
-
-## প্রধান ফিচার
-- কৃষকের অ্যাকাউন্ট তৈরি
-- ব্যবসায়ীর অ্যাকাউন্ট তৈরি
-- ফসলের ছবি আপলোড
-- ফসলের দাম প্রকাশ
-- জেলা অনুযায়ী ফসল খোঁজা
-- কৃষক ও ব্যবসায়ীর যোগাযোগ
-- Firebase ডাটাবেজ
-
-## লক্ষ্য
-কৃষক ও ব্যবসায়ীদের মধ্যে সরাসরি যোগাযোগ তৈরি করা।  <section class="farmer-section">
-  <h2>🌾 স্মার্ট কৃষক সেবা</h2>
-  <p>আপনার উৎপাদিত ফসলের তথ্য ও ছবি আপলোড করুন।</p>
-
-  <form id="cropForm">
-    <input type="text" id="farmerName"
-      placeholder="কৃষকের নাম" required>
-
-    <input type="text" id="cropName"
-      placeholder="ফসলের নাম" required>
-
-    <input type="number" id="cropPrice"
-      placeholder="প্রতি কেজির দাম (টাকা)" required>
-
-    <input type="text" id="district"
-      placeholder="জেলার নাম" required>
-
-    <input type="file" id="cropImage"
-      accept="image/*" required>
-
-    <button type="submit">ফসল আপলোড করুন</button>
-  </form>
-</section>
+<script>
+function uploadCrop(){
+let farmer=document.getElementById("farmerName").value;
+let crop=document.getElementById("cropName").value;
+let price=document.getElementById("cropPrice").value;
+let district=document.getElementById("district").value;
+let file=document.getElementById("cropImage").files[0];
+if(!farmer||!crop||!price||!district){alert("সব তথ্য পূরণ করুন");return;}
+let div=document.createElement("div");
+div.className="crop";
+div.innerHTML="<b>"+crop+"</b><br>কৃষক: "+farmer+"<br>দাম: "+price+" টাকা<br>জেলা: "+district;
+if(file){
+let reader=new FileReader();
+reader.onload=function(e){let img=document.createElement("img");img.src=e.target.result;div.appendChild(img);}
+reader.readAsDataURL(file);
+}
+document.getElementById("cropList").prepend(div);
+alert("ফসল আপলোড হয়েছে");
+}
+</script>
+</body>
+</html>
